@@ -77,8 +77,9 @@ function renderWeather() {
     entries.length + t(" reports reviewed"," समीक्षित"),
     ...(base ? [(weather.pending ?? "—") + t(" pending"," लंबित")] : [])
   ].join(", ") + "." + (connected ? "" : t(" Showing the saved ledger."," सहेजा हुआ रिकॉर्ड।"));
-  $("sent").textContent = weather.email_enabled ? "" : t("Email alerts require the AWS deployment. No address will be sent here.","ईमेल अलर्ट अमेज़न सेवा चालू होने पर ही काम करेंगे। यहाँ से कोई पता नहीं भेजा जाएगा।");
-  for (const field of $("subscribe").elements) field.disabled = !weather.email_enabled;
+  $("emailAlert").hidden = !weather.email_enabled;
+  for (const field of $("emailAlert").querySelectorAll("input,button")) field.disabled = !weather.email_enabled;
+  renderStateAlert();
 }
 
 const map = L.map("map", {scrollWheelZoom:false, zoomSnap:0.1, minZoom:4, maxZoom:12, wheelPxPerZoomLevel:90, maxBounds:[[2,58],[40,104]],
@@ -498,6 +499,22 @@ function follow(clip, points) {
 function renderAdvice() {
   $("advice").innerHTML = (hindi ? DATA.hi.split(/(?<=।)\s/) : DATA.en.split(/(?<=\.)\s/)).map(line => `<p>${esc(line)}</p>`).join("");
 }
+function renderStateAlert() {
+  const state = $("subscribe").elements.state.value, box = $("stateAlert");
+  box.hidden = !state;
+  if (!state) return;
+  const rows = Object.keys(DATA.places).filter(name => DATA.places[name][0] === state)
+    .map(forecast).filter(r => r?.status === "ok").sort((a, b) => a.low_c - b.low_c);
+  const cold = rows.filter(r => r.tier !== "above"), place = tr(state);
+  const lows = (cold.length ? cold : rows).map(r => `${tr(r.district)} ${degrees(r.low_c)}`).join(", ");
+  const text = !rows.length ? t("Tonight’s forecast is unavailable.","आज रात का पूर्वानुमान उपलब्ध नहीं।")
+    : cold.length ? t(`Cold tonight in ${place}: ${lows}.`,`${place} में आज रात ठंड: ${lows}।`)
+    : t(`No listed district in ${place} is below its cold limit tonight: ${lows}.`,`${place} का कोई सूचीबद्ध ज़िला आज रात ठंड की सीमा से नीचे नहीं: ${lows}।`);
+  box.querySelector("p").textContent = text;
+  box.querySelector("a").href = "https://wa.me/?text=" + encodeURIComponent(
+    `${text}\n\n${hindi ? DATA.hi : DATA.en}\n\nhttps://akashamalan.github.io/cold-night-ledger/`);
+}
+$("subscribe").elements.state.onchange = renderStateAlert;
 $("subscribe").onsubmit = async event => {
   event.preventDefault();
   const button = event.target.querySelector("button");
