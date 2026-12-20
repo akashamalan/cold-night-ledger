@@ -26,6 +26,10 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_header("Cache-Control", "no-cache")
         super().end_headers()
 
+    def log_request(self, code="-", size="-"):
+        if self.path.startswith("/api/"):
+            super().log_request(code, size)
+
     def do_GET(self):
         if self.path.startswith("/api/"):
             self.handle_api()
