@@ -102,6 +102,15 @@ py -3.13 -m venv .venv
 
 See the [writeup](WRITEUP.md). Tests use fixtures and simulated failures. No extraction accuracy was measured.
 
+## Team NEXIS 5.0
+
+| Member | Responsible for |
+|---|---|
+| Akash Amalan | Team lead and design |
+| Rohithkumar K | AWS and backend |
+| Jarvis Steven | Testing and data checks |
+| Nevethaa R S | Documentation and presentation |
+
 ## Credits
 
 - Weather data by [Open-Meteo.com](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The app selects tomorrow’s minimum and assigns its own categories.
