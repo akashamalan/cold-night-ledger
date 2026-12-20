@@ -73,8 +73,9 @@ function renderWeather() {
     zone(t("Plains districts","मैदानी ज़िले"), list.filter(r => !hills.includes(r.district)), 10, 4, at);
   $("status").textContent = [
     t("Forecast fetched ","पूर्वानुमान ") + shortTime(weather.fetched_at),
-    t("last news check ","समाचार जाँच ") + shortTime(weather.last_news),
-    entries.length + t(" reports reviewed"," समीक्षित"), (weather.pending ?? "—") + t(" pending"," लंबित")
+    ...(base ? [t("last news check ","समाचार जाँच ") + shortTime(weather.last_news)] : []),
+    entries.length + t(" reports reviewed"," समीक्षित"),
+    ...(base ? [(weather.pending ?? "—") + t(" pending"," लंबित")] : [])
   ].join(", ") + "." + (connected ? "" : t(" Showing the saved ledger."," सहेजा हुआ रिकॉर्ड।"));
   $("sent").textContent = weather.email_enabled ? "" : t("Email alerts require the AWS deployment. No address will be sent here.","ईमेल अलर्ट अमेज़न सेवा चालू होने पर ही काम करेंगे। यहाँ से कोई पता नहीं भेजा जाएगा।");
   for (const field of $("subscribe").elements) field.disabled = !weather.email_enabled;
@@ -602,8 +603,59 @@ $("language").onclick = () => {
   updatePage();
 };
 
+const HILLS = ["Tehri Garhwal", "Uttarkashi", "Srinagar"];
+const GRID = {north:38, west:66, step:2, rows:16, cols:17};
+
+async function lowsFor(points, date) {
+  const query = new URLSearchParams({
+    latitude: points.map(p => p[0]).join(), longitude: points.map(p => p[1]).join(),
+    daily: "temperature_2m_min", timezone: "Asia/Kolkata", forecast_days: 3
+  });
+  const response = await fetch("https://api.open-meteo.com/v1/forecast?" + query, {signal:AbortSignal.timeout(20000)});
+  if (!response.ok) throw Error("Forecast unavailable.");
+  const places = await response.json();
+  if (places.length !== points.length) throw Error("Incomplete forecast.");
+  return places.map(({daily, daily_units}) => {
+    const low = daily.temperature_2m_min[daily.time.indexOf(date)];
+    return daily_units.temperature_2m_min === "°C" && Number.isFinite(low) ? low : null;
+  });
+}
+
+async function directForecast() {
+  const date = targetDay();
+  try {
+    const saved = JSON.parse(localStorage.getItem("forecast"));
+    if (saved.target_date === date && Date.now() - new Date(saved.fetched_at) < 3 * 3600000) return saved;
+  } catch {}
+  const names = Object.keys(DATA.places);
+  const points = Array.from({length:GRID.rows * GRID.cols}, (_, i) =>
+    [GRID.north - Math.floor(i / GRID.cols) * GRID.step, GRID.west + i % GRID.cols * GRID.step]);
+  const [lows, grid] = await Promise.all([
+    lowsFor(names.map(name => DATA.places[name].slice(1)), date),
+    lowsFor(points, date).catch(() => [null])
+  ]);
+  const result = {
+    target_date: date, fetched_at: new Date().toISOString(),
+    grid: grid.includes(null) ? null : {...GRID, target_date:date, lows:grid},
+    forecasts: names.map((district, i) => {
+      const low = lows[i], [veryCold, cold] = HILLS.includes(district) ? [0, 5] : [4, 10];
+      return {
+        district, state:DATA.places[district][0], target_date:date, low_c:low,
+        status: low === null ? "unavailable" : "ok",
+        tier: low === null ? "unavailable" : low <= veryCold ? "very_cold" : low <= cold ? "cold" : "above"
+      };
+    })
+  };
+  try { localStorage.setItem("forecast", JSON.stringify(result)); } catch {}
+  return result;
+}
+
 async function refresh() {
-  if (!base) return;
+  if (!base) {
+    weather = await directForecast().catch(() => ({}));
+    updatePage();
+    return;
+  }
   const [ledger, night] = await Promise.allSettled([api("/ledger"), api("/tonight")]);
   connected = ledger.status === "fulfilled";
   entries = connected ? ledger.value : DATA.ledger;

@@ -4,6 +4,10 @@ A family preparing to heat a room can check the forecast and play a Hindi safety
 
 **Verified locally on 19 December 2026** — 17 original records, 43 reported deaths, 16 people reported hospitalised, 15 districts in 8 states and union territories. The local run retrieved all 15 forecast lows for 20 December from Open-Meteo. The queue contains unverified suggestions. AWS SAM validation and build passed. Cloud resources, SNS delivery, Amplify hosting and live Polly synthesis still need deployment and verification.
 
+**Live site** — https://akashamalan.github.io/cold-night-ledger/
+
+The live site is the website only, hosted on GitHub Pages. It shows the saved reports and gets tonight’s forecast directly from Open-Meteo. The AWS backend is not behind it. Run that part on your own computer with the steps below.
+
 ## Try it locally
 
 On Windows with Python installed, double-click **Start Cold Night Ledger.cmd**. It opens the dashboard in your browser and reuses the local server if it is already running.
@@ -20,7 +24,7 @@ Open [the dashboard](http://127.0.0.1:8765/) and [the review queue](http://127.0
 - Select a forecast to locate its district. Select a ledger row to see the cause wording. A month chart shows reported deaths with every winter added together; select a month to filter. Two bar charts show deaths and hospitalisations by what was burning and by state; select a bar to filter. Filters update the map, totals, charts and ledger. Move the pointer over the map and scroll to zoom. The number on a pin is the reported deaths there, and nearby pins combine until you zoom in. The ice on the map shows where in India tonight’s forecast low is below about 10°C. It is drawn from 272 forecast points about 200 km apart, fetched once a day, and corrected near each listed district, so it is approximate. It changes by itself with each forecast and disappears when nowhere is that cold, as in summer or the monsoon. The language button also changes place names, map names and report details, using `site/hindi.js`. A newly approved report stays in its original wording until its Hindi is added there. Forecasts always cover the full district list.
 - New manual records and RSS suggestions remain private until approved. Check the publisher, incident, counts, date, source link and possible duplicates before checking the box. Reject unrelated articles. Do not approve anything just for a demo.
 - The local app prints message previews. It disables email signup. Audio uses an installed Hindi voice or the bundled Piper recording. The AWS site tries Polly first.
-- Opening `site/index.html` without the server gives the saved ledger. Forecasts, review and subscriptions need the API. Map tiles require internet access.
+- Opening `site/index.html` without the server gives the saved ledger, with the forecast fetched by the browser. Review and subscriptions need the API. Map tiles require internet access.
 
 ## Run the AWS version on this computer
 
@@ -111,9 +115,22 @@ See the [writeup](WRITEUP.md). Tests use fixtures and simulated failures. No ext
 | Jarvis Steven | Amazon DynamoDB and EventBridge | Database, daily schedule and testing |
 | Nevethaa R S | Amazon SNS and Polly | Email alerts, Hindi voice and documentation |
 
+## How AI was used
+
+Akash led the project and made the decisions. Two AI coding tools, OpenAI Codex and Claude Code, wrote most of the code.
+
+| Part | What Akash did | What AI did |
+|---|---|---|
+| Design | Rejected the first designs, chose the painted-wall look and asked for changes screen by screen | Wrote the HTML and CSS, and drew the textures and the brazier |
+| Map and charts | Asked for the ice layer, a clearer month chart and the yellow highlight | Wrote the map, ice layer and chart code |
+| Hindi | Asked for the whole page to change language | Wrote the Hindi text. A native speaker has not reviewed it yet. |
+| Backend and AWS | Chose to run the AWS version locally and set up the accounts | Wrote most of the Lambda functions, the SAM template and the local runner |
+| Testing | Used the app and reported what was wrong or unclear | Wrote and ran the automated tests |
+| Documents | Decided what to publish and how to present the team | Drafted the README, writeup and video script |
+
 ## Credits
 
 - Weather data by [Open-Meteo.com](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The app selects tomorrow’s minimum and assigns its own categories.
 - News reports linked in the ledger. Google News RSS supplies private review suggestions. Map relief and borders from [NASA EOSDIS GIBS](https://earthdata.nasa.gov/gibs), displayed with Leaflet. To use the OpenStreetMap base map instead, paste a free [CARTO basemaps key](https://carto.com/basemaps/apikey) into `MAP_KEY` in `site/config.js` and run `python build_site.py`. The app returns to the NASA map if the key is missing or rejected. DM Sans, Archivo and Leaflet licenses are in `site/vendor`.
 - Hindi fallback MP3 synthesized locally with [Piper Priyamvada](https://huggingface.co/rhasspy/piper-voices/tree/main/hi/hi_IN/priyamvada/medium), trained by PravalX with AI4Bharat data. The recording is provided under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
-- Built from the supplied co-ledger starter. See the [writeup](WRITEUP.md) for the tools used. The painted-wall look follows hand-painted public notices on walls in India. Its textures were generated in code and its brazier is drawn as SVG.
+- Built from the supplied co-ledger starter. The painted-wall look follows hand-painted public notices on walls in India. Its textures were generated in code and its brazier is drawn as SVG.
