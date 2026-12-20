@@ -1,6 +1,7 @@
 let entries = DATA.ledger;
 let weather = {};
 let connected = false;
+let loading = true;
 let hindi = false;
 const t = (en, hi) => hindi ? hi : en;
 const tr = text => hindi && HI[text] || text;
@@ -62,7 +63,8 @@ function renderWeather() {
   const list = Object.keys(DATA.places).map(name => forecast(name) || {district:name});
   const ready = list.filter(r => r.status === "ok");
   const cold = ready.filter(r => ["very_cold","cold"].includes(r.tier)).length;
-  $("cold").textContent = !ready.length ? t("Tonight’s forecast is unavailable","आज रात का पूर्वानुमान उपलब्ध नहीं")
+  $("cold").textContent = !ready.length && loading ? t("Checking tonight’s forecast…","आज रात का पूर्वानुमान देखा जा रहा है…")
+    : !ready.length ? t("Tonight’s forecast is unavailable","आज रात का पूर्वानुमान उपलब्ध नहीं")
     : cold ? t(`${cold} of ${ready.length} districts ${cold === 1 ? "is" : "are"} cold tonight`,`आज रात ${ready.length} में से ${cold} ज़िलों में ठंड`)
     : t("No district is below its cold limit tonight","आज रात कोई ज़िला ठंड की सीमा से नीचे नहीं");
   const lows = ready.map(r => r.low_c);
@@ -507,7 +509,8 @@ function renderStateAlert() {
     .map(forecast).filter(r => r?.status === "ok").sort((a, b) => a.low_c - b.low_c);
   const cold = rows.filter(r => r.tier !== "above"), place = tr(state);
   const lows = (cold.length ? cold : rows).map(r => `${tr(r.district)} ${degrees(r.low_c)}`).join(", ");
-  const text = !rows.length ? t("Tonight’s forecast is unavailable.","आज रात का पूर्वानुमान उपलब्ध नहीं।")
+  const text = !rows.length && loading ? t("Checking tonight’s forecast…","आज रात का पूर्वानुमान देखा जा रहा है…")
+    : !rows.length ? t("Tonight’s forecast is unavailable.","आज रात का पूर्वानुमान उपलब्ध नहीं।")
     : cold.length ? t(`Cold tonight in ${place}: ${lows}.`,`${place} में आज रात ठंड: ${lows}।`)
     : t(`No listed district in ${place} is below its cold limit tonight: ${lows}.`,`${place} का कोई सूचीबद्ध ज़िला आज रात ठंड की सीमा से नीचे नहीं: ${lows}।`);
   box.querySelector("p").textContent = text;
@@ -650,13 +653,11 @@ async function directForecast() {
   const names = Object.keys(DATA.places);
   const points = Array.from({length:GRID.rows * GRID.cols}, (_, i) =>
     [GRID.north - Math.floor(i / GRID.cols) * GRID.step, GRID.west + i % GRID.cols * GRID.step]);
-  const [lows, grid] = await Promise.all([
-    lowsFor(names.map(name => DATA.places[name].slice(1)), date),
-    lowsFor(points, date).catch(() => [null])
-  ]);
+  const ice = lowsFor(points, date).catch(() => [null]);
+  const lows = await lowsFor(names.map(name => DATA.places[name].slice(1)), date);
   const result = {
     target_date: date, fetched_at: new Date().toISOString(),
-    grid: grid.includes(null) ? null : {...GRID, target_date:date, lows:grid},
+    grid: weather.target_date === date ? weather.grid : null,
     forecasts: names.map((district, i) => {
       const low = lows[i], [veryCold, cold] = HILLS.includes(district) ? [0, 5] : [4, 10];
       return {
@@ -666,18 +667,25 @@ async function directForecast() {
       };
     })
   };
-  try { localStorage.setItem("forecast", JSON.stringify(result)); } catch {}
+  ice.then(grid => {
+    if (grid.includes(null) || weather !== result) return;
+    result.grid = {...GRID, target_date:date, lows:grid};
+    try { localStorage.setItem("forecast", JSON.stringify(result)); } catch {}
+    drawCold();
+  });
   return result;
 }
 
 async function refresh() {
   if (!base) {
     weather = await directForecast().catch(() => ({}));
+    loading = false;
     updatePage();
     return;
   }
   const [ledger, night] = await Promise.allSettled([api("/ledger"), api("/tonight")]);
   connected = ledger.status === "fulfilled";
+  loading = false;
   entries = connected ? ledger.value : DATA.ledger;
   weather = night.status === "fulfilled" && night.value.target_date === targetDay() ? night.value : {};
   updatePage();
