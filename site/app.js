@@ -511,8 +511,11 @@ function renderStateAlert() {
     : cold.length ? t(`Cold tonight in ${place}: ${lows}.`,`${place} में आज रात ठंड: ${lows}।`)
     : t(`No listed district in ${place} is below its cold limit tonight: ${lows}.`,`${place} का कोई सूचीबद्ध ज़िला आज रात ठंड की सीमा से नीचे नहीं: ${lows}।`);
   box.querySelector("p").textContent = text;
-  box.querySelector("a").href = "https://wa.me/?text=" + encodeURIComponent(
-    `${text}\n\n${hindi ? DATA.hi : DATA.en}\n\nhttps://akashamalan.github.io/cold-night-ledger/`);
+  const body = encodeURIComponent(`${text}\n\n${hindi ? DATA.hi : DATA.en}\n\nhttps://akashamalan.github.io/cold-night-ledger/`);
+  const subject = encodeURIComponent(t(`Cold night alert: ${place}`,`ठंडी रात की चेतावनी: ${place}`));
+  $("sendWhatsApp").href = "https://wa.me/?text=" + body;
+  $("sendEmail").href = matchMedia("(pointer:coarse)").matches ? `mailto:?subject=${subject}&body=${body}`
+    : `https://mail.google.com/mail/?view=cm&su=${subject}&body=${body}`;
 }
 $("subscribe").elements.state.onchange = renderStateAlert;
 $("subscribe").onsubmit = async event => {

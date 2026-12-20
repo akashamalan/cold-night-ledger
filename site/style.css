@@ -101,6 +101,8 @@ label>input,label>select,label>textarea{font-size:16px;color:var(--ink)}
 #subscribe{margin-top:44px;padding-top:28px;border-top:1px solid var(--line);max-width:380px}
 #subscribe .primary{justify-self:start}
 #stateAlert:not([hidden]),#emailAlert:not([hidden]){display:grid;gap:14px}
+.send{display:flex;flex-wrap:wrap;gap:10px}
+.send .quiet{min-height:46px}
 #stateAlert p{margin:0;font-weight:700}
 #sent{font-size:14px;color:var(--soft)}
 #sent:empty{display:none}
