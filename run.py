@@ -1,4 +1,3 @@
-"""Run the same handlers locally with SQLite. No AWS credentials required."""
 import json
 import os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -24,7 +23,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def end_headers(self):
         if not self.path.startswith("/api/"):
-            self.send_header("Cache-Control", "no-cache")  # always show the latest build
+            self.send_header("Cache-Control", "no-cache")
         super().end_headers()
 
     def do_GET(self):

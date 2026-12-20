@@ -40,7 +40,6 @@ class ForecastTests(unittest.TestCase):
             job.parse_low(self.data, "yesterday")
 
     def test_after_midnight(self):
-        # Open-Meteo can still list yesterday first, which pushes the wanted day to third place.
         self.data["daily"] = {"time": ["yesterday", "today", self.day], "temperature_2m_min": [90, 80, 3]}
         self.assertEqual(job.parse_low(self.data, self.day), 3)
 

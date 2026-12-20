@@ -24,7 +24,7 @@ def extract_fallback(text, districts=()):
             deaths = int(g) if g.isdigit() else NUM.get(g)
     district = next((d for d in districts if d.lower() in t), None)
     if CONFIRM.search(text):
-        evidence = "confirmed_claimed"   # a person must verify this against the report
+        evidence = "confirmed_claimed"
     elif OFFICIAL.search(text):
         evidence = "official_suspected"
     else:

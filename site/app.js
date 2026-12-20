@@ -47,7 +47,6 @@ function low(row) {
   return `<strong>${degrees(row.low_c)}</strong> <span class="tier ${row.tier}">${tierName(row.tier)}</span>`;
 }
 
-// Hills and plains have different limits, so each zone gets its own pair of lines on a shared scale.
 const hills = ["Srinagar","Tehri Garhwal","Uttarkashi"];
 function zone(title, rows, cold, veryCold, at) {
   rows.sort((a, b) => (a.low_c ?? Infinity) - (b.low_c ?? Infinity));
@@ -85,19 +84,16 @@ const map = L.map("map", {scrollWheelZoom:false, zoomSnap:0.1, minZoom:4, maxZoo
   attributionControl:false, zoomControl:false});
 L.control.zoom({position:"topleft"}).addTo(map);
 L.control.attribution({prefix:false}).addTo(map);
-// Neither base map carries lettering, so every name on the map can follow the chosen language.
 const nasa = (layer, level, type, options) => L.tileLayer(
   `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${layer}/default/GoogleMapsCompatible_Level${level}/{z}/{y}/{x}.${type}`,
   {maxNativeZoom:level, ...options}).addTo(map);
-map.createPane("borders").style.zIndex = 450; // above the cold layer, below the pins
+map.createPane("borders").style.zIndex = 450;
 map.getPane("borders").style.pointerEvents = "none";
 function nasaMap() {
   nasa("ASTER_GDEM_Greyscale_Shaded_Relief", 12, "jpg", {className:"relief",
     attribution:'<a href="https://earthdata.nasa.gov/gibs">NASA EOSDIS GIBS</a>'});
   nasa("Reference_Features", 9, "png", {className:"borders", pane:"borders"});
 }
-// CARTO answers a missing or wrong key with a stamped "API key required" picture instead of an error.
-// So the key counts as working only if it changes the picture.
 async function mapKeyWorks(key) {
   const size = async query => {
     const response = await fetch(`https://basemaps.cartocdn.com/light_nolabels/6/45/26.png${query}`, {signal:AbortSignal.timeout(6000)});
@@ -145,7 +141,6 @@ function details(r) {
     <p>${people(r)}<br>${esc(tr(r.appliance))}<br>${evidence()[r.evidence]}</p>
     <p>${esc(tr(r.cause_wording))}</p>${source(r)}`;
 }
-// Pins that would overlap at the current zoom share one pin, and separate as you zoom in.
 function pins() {
   const places = new Map();
   for (const r of visible) {
@@ -161,7 +156,6 @@ function pins() {
   }
   return list;
 }
-// Each name takes the first side of its pin that is free. A name with no room waits until you zoom in.
 const ruler = document.createElement("canvas").getContext("2d");
 function placeNames(list) {
   ruler.font = "650 13px DM, 'Nirmala UI', sans-serif";
@@ -184,7 +178,6 @@ function placeNames(list) {
   }
   return taken;
 }
-// Countries first, then states, then cities, each only where there is still room.
 function drawLettering(taken) {
   lettering.clearLayers();
   const area = map.getSize(), zoom = map.getZoom();
@@ -205,13 +198,11 @@ function drawLettering(taken) {
   }
 }
 
-// Tonight's cold, drawn as a sheet of ice over India. It starts at 10°C and is thickest at freezing.
-// The outline is a rough one for fading the ice out. It is not a border.
 const landShape = [[68.5,23.5],[70,22],[69.2,21.8],[72.6,20],[73.2,16.5],[74.8,12.8],[76.3,9],[77.5,8],[79.2,10],[80.3,13],[80.3,15.5],
   [82.5,16.7],[86.5,20],[88.8,21.7],[89,24.5],[88.3,26.3],[89.8,26.2],[91.8,25.1],[92.3,23],[93.2,22.2],[94.5,24.5],[97,27.5],[96,29.3],
   [92,27.8],[89,27.9],[88,27.8],[88,26.5],[85,26.7],[81,28.4],[80.2,29],[81,30.3],[79,31.3],[78.7,32.5],[79.5,33],[78.5,35.4],[76.5,35.6],
   [74.2,37],[73.5,36],[74,34],[74.2,32.9],[75.3,32.3],[74.6,31.5],[74,30.5],[73.8,29.9],[72,28],[70,27.8],[69.6,26.8],[71,24.6]];
-function inland(x, y) { // degrees inside the outline, negative outside it
+function inland(x, y) {
   let inside = false, near = 99;
   for (let i = 0, j = landShape.length - 1; i < landShape.length; j = i++) {
     const [ax,ay] = landShape[i], [bx,by] = landShape[j];
@@ -226,7 +217,7 @@ const chance = (x,y,n) => {
   k = Math.imul(k ^ k >>> 13, 1274126177);
   return ((k ^ k >>> 16) >>> 0) / 4294967296;
 };
-function shard(x, y) { // [distance to the nearest crack, shade of this piece of ice]
+function shard(x, y) {
   const cx = Math.floor(x), cy = Math.floor(y);
   let near = 9, next = 9, shade = 0;
   for (let gy = cy - 1; gy <= cy + 1; gy++) for (let gx = cx - 1; gx <= cx + 1; gx++) {
@@ -254,7 +245,6 @@ function drawCold() {
     const line = n => curve(at(n,c-1), at(n,c), at(n,c+1), at(n,c+2), f);
     return curve(line(r-1), line(r), line(r+1), line(r+2), y - r);
   };
-  // The grid is coarse, so each district's own forecast corrects it nearby.
   const fixes = (weather.forecasts || []).filter(f => f.status === "ok").map(f => {
     const [, lat, lng] = DATA.places[f.district];
     return [lat, lng, f.low_c - read(lat,lng)];
@@ -266,7 +256,7 @@ function drawCold() {
   for (let y = 0; y < h; y++) {
     const m = mercator(north) + (mercator(south) - mercator(north)) * (y + .5) / h;
     const lat = (Math.atan(Math.exp(m)) * 2 - Math.PI/2) * 180 / Math.PI;
-    if (lat < 18) break; // the plains south of this never reach 10°C
+    if (lat < 18) break;
     for (let x = 0; x < w; x++) {
       const lng = west + (east - west) * (x + .5) / w;
       let low = read(lat,lng);
@@ -280,7 +270,6 @@ function drawCold() {
       }
       low += pull / Math.max(1, weight);
       const [crack, shade] = shard(x / 30, y / 30), [vein] = shard(x / 11 + 40, y / 11);
-      // Whole shards freeze or stay clear, which gives the ice a broken edge.
       const ice = (10 - low + (shade - .5) * 1.6) / 10;
       if (ice <= 0 || land < shade * .8) continue;
       anyCold = true;
@@ -336,7 +325,6 @@ function drawMap() {
 }
 map.on("zoomend", () => drawPins());
 
-// The wheel zooms the map once the pointer moves over it. Scrolling down the page past it still works.
 const mapBox = map.getContainer();
 mapBox.addEventListener("pointermove", event => {
   if (event.movementX || event.movementY) map.scrollWheelZoom.enable();
@@ -344,7 +332,6 @@ mapBox.addEventListener("pointermove", event => {
 mapBox.addEventListener("pointerdown", () => map.scrollWheelZoom.enable());
 mapBox.addEventListener("pointerleave", () => map.scrollWheelZoom.disable());
 
-// Who was reported dead or hospitalised, by what was burning and by state. Both charts share one scale.
 function drawBars() {
   const tally = key => {
     const sums = new Map();
@@ -383,7 +370,6 @@ $("bars").onclick = event => {
   $("bars").querySelector(`[data-filter="${filter}"][data-value="${value}"]`)?.focus({preventScroll:true});
 };
 
-// Deaths by month, all winters together. Choosing a month filters the page.
 let pickedMonth = "";
 function drawMonths(list) {
   const months = ["11","12","01","02"];
@@ -485,10 +471,9 @@ document.addEventListener("click", event => {
   const marker = markers.get(place);
   if (marker) {
     map.setView(marker.getLatLng(), 8, {animate:false});
-    markers.get(place).openPopup(); // zooming may have redrawn the pins
+    markers.get(place).openPopup();
   }
 });
-// The transcript lights up word by word. The recorded times are the measured pauses in hindi.mp3.
 $("spoken").innerHTML = DATA.hi.split(" ").map(word => `<span>${esc(word)}</span>`).join(" ");
 const words = [...$("spoken").children];
 const ends = [];
@@ -557,7 +542,7 @@ $("play").onclick = async () => {
       follow(audio, plain);
       $("wStatus").textContent = t("Amazon Polly","अमेज़न पॉली");
       return;
-    } catch { /* Browser voice below. */ }
+    } catch {}
   }
   const fallback = () => {
     finish(t("Hindi voice unavailable. Read the safety guide.","हिंदी आवाज़ उपलब्ध नहीं है।"));
@@ -627,7 +612,6 @@ async function refresh() {
 }
 updatePage();
 refresh();
-// The local server fetches the first forecast in the background on launch.
 if (local) {
   for (const delay of [6000, 18000, 35000]) {
     setTimeout(() => {

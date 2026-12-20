@@ -1,4 +1,3 @@
-"""State selection is an SNS message attribute, including on approval emails."""
 import json
 import os
 

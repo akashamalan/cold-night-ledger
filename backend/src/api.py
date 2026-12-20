@@ -1,4 +1,3 @@
-"""HTTP API entry point. Only a checked candidate can become a public record."""
 import base64
 from contextlib import closing
 from datetime import date

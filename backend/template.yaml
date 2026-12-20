@@ -82,7 +82,6 @@ Resources:
         - Statement: [{Effect: Allow, Action: sns:Publish, Resource: !Ref Alerts}]
       Events:
         Afternoon: {Type: Schedule, Properties: {Schedule: "cron(30 10 * * ? *)"}}
-        # 00:10, 06:10 and 12:10 in India, so the site always has the coming night. These send no email.
         Refresh: {Type: Schedule, Properties: {Schedule: "cron(40 18,0,6 * * ? *)", Input: '{"quiet": true}'}}
   CollectFn:
     Type: AWS::Serverless::Function

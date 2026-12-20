@@ -1,4 +1,3 @@
-"""One DynamoDB table on AWS. Use SQLite only when running the local server."""
 import json
 import os
 import sqlite3
@@ -14,7 +13,6 @@ class Dynamo:
         self.table.meta.client.close()
 
     def all(self):
-        # Small hackathon dataset. Even a small table can span several pages.
         rows = []
         page = self.table.scan(ConsistentRead=True)
         while True:

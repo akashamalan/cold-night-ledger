@@ -1,4 +1,3 @@
-"""Build the static fallback and an Amplify upload without any private files."""
 import json
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED

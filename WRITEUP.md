@@ -24,4 +24,4 @@ AWS SAM packages four Lambda functions. The template connects API Gateway, Dynam
 
 On 19 December the local app retrieved 15 district lows from Open-Meteo. The tests include simulated AWS integrations. No accuracy or behaviour-change claim is supported. Before wider use, a native speaker should review the transcript and audio, and local reviewers should check district coverage and the reminder settings.
 
-The project uses the supplied co-ledger starter. OpenAI Codex assisted with implementation and testing. Claude Code assisted with the interface redesign. See README for data, audio and software credits.
+The project uses the supplied co-ledger starter. AI coding tools used: OpenAI Codex and Claude Code. See README for data, audio and software credits.

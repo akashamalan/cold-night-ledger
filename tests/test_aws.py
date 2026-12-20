@@ -1,4 +1,3 @@
-"""Optional SDK tests against Moto's in-process AWS mock. No credentials needed."""
 import os
 from pathlib import Path
 import sys

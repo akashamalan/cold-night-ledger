@@ -1,4 +1,3 @@
-// Hindi for names and report text. A report approved later shows its original text until it is added here.
 const HI = {
   "Bihar":"बिहार", "Delhi":"दिल्ली", "Himachal Pradesh":"हिमाचल प्रदेश", "Jammu & Kashmir":"जम्मू और कश्मीर",
   "Madhya Pradesh":"मध्य प्रदेश", "Punjab":"पंजाब", "Uttar Pradesh":"उत्तर प्रदेश", "Uttarakhand":"उत्तराखंड",
@@ -45,7 +44,6 @@ const HI = {
   "Read from headline and summary only: child died, four serious":"केवल शीर्षक और सारांश से: बच्चे की मौत, चार गंभीर"
 };
 
-// Map lettering: kind, English, Hindi, latitude, longitude.
 const MAP_NAMES = [
   ["country","India","भारत",22.6,78.6], ["country","Pakistan","पाकिस्तान",29.6,67.6], ["country","Nepal","नेपाल",28.6,83.4],
   ["country","China","चीन",33.6,88.5], ["country","Bangladesh","बांग्लादेश",24.1,90.2], ["country","Bhutan","भूटान",27.45,90.4],

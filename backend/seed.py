@@ -1,5 +1,3 @@
-"""Load data/ledger.json into the DynamoDB table as reviewed entries.
-Usage: python backend/seed.py <TableName>   (uses your configured AWS credentials)"""
 import json, sys, pathlib
 from decimal import Decimal
 import boto3

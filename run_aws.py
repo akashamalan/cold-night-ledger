@@ -1,12 +1,3 @@
-"""Run the functions that `sam build` produced, as backend/template.yaml describes them, on this computer.
-
-Every route, handler, environment variable and table comes from the built SAM template. DynamoDB is Amazon's
-own DynamoDB Local. Each Lambda function runs in its own process. SNS and Polly exist only on AWS, so emails
-are printed here and the site plays its bundled Hindi recording.
-
-    cd backend; sam build; cd ..
-    .venv\\Scripts\\python run_aws.py
-"""
 import importlib
 import json
 import os
@@ -23,9 +14,8 @@ DYNAMO = "http://127.0.0.1:8000"
 
 
 def worker(folder, name):
-    """Stand in for one Lambda function. Read events from stdin and write results to stdout."""
     sys.path.insert(0, folder)
-    replies, sys.stdout = sys.stdout, sys.stderr  # anything the function prints is its log
+    replies, sys.stdout = sys.stdout, sys.stderr
     module, function = name.rsplit(".", 1)
     handler = getattr(importlib.import_module(module), function)
     for line in sys.stdin:
@@ -61,7 +51,6 @@ def read_template():
 
     class Loader(yaml.SafeLoader):
         pass
-    # Keep !Ref and similar tags as small dictionaries, for example {"Ref": "LedgerTable"}.
     Loader.add_multi_constructor("!", lambda loader, tag, node: {tag: loader.construct_scalar(node)})
     path = BUILD / "template.yaml"
     if not path.exists():
@@ -102,7 +91,6 @@ def main():
     import run
 
     sys.stdout.reconfigure(errors="replace")
-    # These are placeholders. Nothing here signs in to AWS, and other services have no address to reach.
     os.environ.update(AWS_ACCESS_KEY_ID="local", AWS_SECRET_ACCESS_KEY="local", AWS_DEFAULT_REGION="ap-south-1",
                       AWS_ENDPOINT_URL="http://127.0.0.1:9", AWS_ENDPOINT_URL_DYNAMODB=DYNAMO,
                       AWS_MAX_ATTEMPTS="1", PYTHONIOENCODING="utf-8")

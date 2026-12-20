@@ -1,5 +1,3 @@
-"""Approximate district centres from the supplied ledger. Group locality suffixes."""
-# district: (state or UT, latitude, longitude)
 PLACES = {
     "Saran": ("Bihar", 25.78, 84.73),
     "Gaya": ("Bihar", 24.80, 85.00),

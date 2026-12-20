@@ -1,4 +1,3 @@
-"""Look at RSS headlines only. Never auto-publish a match."""
 import hashlib
 import re
 from contextlib import closing

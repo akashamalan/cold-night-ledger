@@ -1,4 +1,3 @@
-"""EventBridge runs this each afternoon. Never reuse yesterday's forecast."""
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
@@ -38,7 +37,6 @@ def tier(district, low):
 
 def parse_low(data, date):
     daily = data["daily"]
-    # Just after midnight in India the first day can still be yesterday, so match on the date.
     if date not in daily["time"] or data["daily_units"]["temperature_2m_min"] != "°C":
         raise ValueError("Unexpected date or unit")
     low = daily["temperature_2m_min"][daily["time"].index(date)]
@@ -69,7 +67,6 @@ def fetch(district, date):
     return row
 
 
-# A coarse grid for the cold layer on the map, from north to south and west to east.
 GRID = {"north": 38, "west": 66, "step": 2, "rows": 16, "cols": 17}
 
 
@@ -90,7 +87,6 @@ def fetch_grid(date):
 
 
 def alert_states(db, forecasts, date):
-    # A test override affects delivery only. Keep the real temperatures and tiers.
     test = os.getenv("TEST_THRESHOLD_C")
     affected = {}
     for row in forecasts:
@@ -115,7 +111,7 @@ def alert_states(db, forecasts, date):
         try:
             alerts.publish(state, subject, message)
         except Exception:
-            db.remove(key)  # let the next run retry on SNS failure
+            db.remove(key)
             raise
         sent += 1
     return sent
@@ -129,15 +125,12 @@ def handler(event, context):
         saved = {r["id"]: r for r in db.all()}
         for row in rows:
             old = saved.get(row["id"], {})
-            # A failed retry must not wipe out a good reading for the same night.
             if row["status"] == "ok" or old.get("target_date") != date or old.get("status") != "ok":
                 db.put(row)
-        # One grid a day is enough. It costs one request for each of its points.
         if saved.get("grid", {}).get("target_date") != date:
             grid = fetch_grid(date)
             if grid:
                 db.put(grid)
-        # Runs outside the afternoon only refresh the website. Nobody wants an email at midnight.
         sent = alert_states(db, rows, date) if date == tomorrow() and not event.get("quiet") else 0
     return {"available": sum(r["status"] == "ok" for r in rows), "alerts": sent}
 

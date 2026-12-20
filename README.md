@@ -69,7 +69,7 @@ Local routes use the prefix `/api`. Admin routes require the `X-Admin-Key` heade
 
 ## What the numbers mean
 
-The supplied records are a documented minimum. Coverage varies by winter and cannot support a national estimate or trend. No supplied report cites postmortem confirmation of carbon monoxide. The ledger includes suspected suffocation and disputed appliances. One record relies on a headline and summary. The attribution describes the news source, not a medical diagnosis. Original incidents are in `data/build_ledger.py` and `data/ledger.json`. The app groups locality suffixes, including the two names for Tehri Garhwal, without changing those files. Manual records use the publication date marked with an asterisk. A plus after a total means some counts are unknown.
+The supplied records are a documented minimum. Coverage varies by winter and cannot support a national estimate or trend. No supplied report cites postmortem confirmation of carbon monoxide. The ledger includes suspected suffocation and disputed appliances. One record relies on a headline and summary. The attribution describes the news source, not a medical diagnosis. Original incidents are in `data/ledger.json`. The app groups locality suffixes, including the two names for Tehri Garhwal, without changing those files. Manual records use the publication date marked with an asterisk. A plus after a total means some counts are unknown.
 
 The collector checks English Google News RSS headlines every six hours. The keyword filter can miss incidents or match unrelated articles. Only the 15 districts in `gazetteer.py` can be approved. Add a verified district centre and rebuild the site before expanding coverage. Duplicate source URLs are blocked during intake. A reviewer still needs to spot multiple articles about one incident.
 
@@ -100,11 +100,11 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python -m unittest discover -s tests -v
 ```
 
-See [implementation and deployment](IMPLEMENTATION_PLAN.md), [writeup](WRITEUP.md) and [demo script](DEMO_SCRIPT.md). Tests use fixtures and simulated failures. No extraction accuracy was measured.
+See the [writeup](WRITEUP.md). Tests use fixtures and simulated failures. No extraction accuracy was measured.
 
 ## Credits
 
 - Weather data by [Open-Meteo.com](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The app selects tomorrow’s minimum and assigns its own categories.
 - News reports linked in the ledger. Google News RSS supplies private review suggestions. Map relief and borders from [NASA EOSDIS GIBS](https://earthdata.nasa.gov/gibs), displayed with Leaflet. To use the OpenStreetMap base map instead, paste a free [CARTO basemaps key](https://carto.com/basemaps/apikey) into `MAP_KEY` in `site/config.js` and run `python build_site.py`. The app returns to the NASA map if the key is missing or rejected. DM Sans, Archivo and Leaflet licenses are in `site/vendor`.
 - Hindi fallback MP3 synthesized locally with [Piper Priyamvada](https://huggingface.co/rhasspy/piper-voices/tree/main/hi/hi_IN/priyamvada/medium), trained by PravalX with AI4Bharat data. The recording is provided under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
-- Built from the supplied co-ledger starter with coding and testing assistance from OpenAI Codex. Interface redesigned with Claude Code. The painted-wall look follows hand-painted public notices on walls in India. Its textures were generated in code and its brazier is drawn as SVG.
+- Built from the supplied co-ledger starter. See the [writeup](WRITEUP.md) for the tools used. The painted-wall look follows hand-painted public notices on walls in India. Its textures were generated in code and its brazier is drawn as SVG.
