@@ -61,12 +61,15 @@
 <h2 id="cold" role="status"></h2>
 <p data-hi="कल का न्यूनतम तापमान आज रात का अनुमान है। नक्शे पर देखने के लिए ज़िला चुनें।">Expected lows in the districts where these incidents were reported. Choose a district to find it on the map.</p>
 <form id="subscribe">
-<h3 id="alerts" data-hi="आपके राज्य में ठंड बढ़ने पर ईमेल पाएँ">Get an email when your state goes cold</h3>
+<h3 id="alerts" data-hi="आपके राज्य के लिए आज रात की चेतावनी">Tonight’s alert for your state</h3>
 <label><span data-hi="राज्य या केंद्र शासित प्रदेश">State or union territory</span><select name="state" required></select></label>
+<div id="stateAlert" aria-live="polite" hidden><p></p><a class="primary" target="_blank" rel="noopener" data-hi="व्हाट्सऐप पर भेजें">Send on WhatsApp</a></div>
+<div id="emailAlert" hidden>
 <label><span data-hi="ईमेल">Email address</span><input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
 <button class="primary" data-hi="पुष्टि ईमेल भेजें">Send confirmation email</button>
 <p id="sent" role="status"></p>
 <p class="muted" data-hi="अमेज़न एसएनएस आपके ईमेल का उपयोग करता है। ईमेल के लिंक से सदस्यता रद्द करें।">Amazon SNS handles your address. Confirm by email and use the unsubscribe link to opt out.</p>
+</div>
 </form>
 </div>
 <div id="lows"></div>
