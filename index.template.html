@@ -63,7 +63,7 @@
 <form id="subscribe">
 <h3 id="alerts" data-hi="आपके राज्य के लिए आज रात की चेतावनी">Tonight’s alert for your state</h3>
 <label><span data-hi="राज्य या केंद्र शासित प्रदेश">State or union territory</span><select name="state" required></select></label>
-<div id="stateAlert" aria-live="polite" hidden><p></p><a class="primary" target="_blank" rel="noopener" data-hi="व्हाट्सऐप पर भेजें">Send on WhatsApp</a></div>
+<div id="stateAlert" aria-live="polite" hidden><p></p><div class="send"><a id="sendWhatsApp" class="primary" target="_blank" rel="noopener" data-hi="व्हाट्सऐप पर भेजें">Send on WhatsApp</a><a id="sendEmail" class="quiet" target="_blank" rel="noopener" data-hi="ईमेल से भेजें">Send by email</a></div></div>
 <div id="emailAlert" hidden>
 <label><span data-hi="ईमेल">Email address</span><input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
 <button class="primary" data-hi="पुष्टि ईमेल भेजें">Send confirmation email</button>
