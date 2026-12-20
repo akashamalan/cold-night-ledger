@@ -4,6 +4,8 @@ A family preparing to heat a room can check the forecast and play a Hindi safety
 
 **Verified locally on 19 December 2026** — 17 original records, 43 reported deaths, 16 people reported hospitalised, 15 districts in 8 states and union territories. The local run retrieved all 15 forecast lows for 20 December from Open-Meteo. The queue contains unverified suggestions. AWS SAM validation and build passed. Cloud resources, SNS delivery, Amplify hosting and live Polly synthesis still need deployment and verification.
 
+**Demo video** — https://youtu.be/n7r3q2U1P-8
+
 **Live site** — https://akashamalan.github.io/cold-night-ledger/
 
 The live site is the website only, hosted on GitHub Pages. It shows the saved reports and gets tonight’s forecast directly from Open-Meteo. The AWS backend is not behind it. Run that part on your own computer with the steps below.
