@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.aws-sam/
+samconfig.*
+.env*
+.venv/
+.local/
+.playwright-cli/
+*.zip
+*.sqlite*
+eval/articles/*

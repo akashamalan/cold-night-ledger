@@ -1,0 +1,103 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Cold Night Ledger
+Parameters:
+  AdminKey:
+    Type: String
+    NoEcho: true
+    MinLength: 12
+    MaxLength: 128
+    AllowedPattern: '[!-~]+'
+Globals:
+  Function:
+    Runtime: python3.13
+    CodeUri: src/
+    Timeout: 25
+    MemorySize: 256
+Resources:
+  LedgerTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: id, AttributeType: S}]
+      KeySchema: [{AttributeName: id, KeyType: HASH}]
+  Alerts:
+    Type: AWS::SNS::Topic
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: ["*"]
+        AllowMethods: [GET, POST, OPTIONS]
+        AllowHeaders: [content-type, x-admin-key]
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 5
+        ThrottlingBurstLimit: 10
+      RouteSettings:
+        "POST /subscribe":
+          ThrottlingRateLimit: 0.2
+          ThrottlingBurstLimit: 2
+  LedgerFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: api.handler
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref LedgerTable
+          ADMIN_KEY: !Ref AdminKey
+          TOPIC: !Ref Alerts
+      Policies:
+        - DynamoDBCrudPolicy: {TableName: !Ref LedgerTable}
+        - Statement: [{Effect: Allow, Action: [sns:Publish, sns:Subscribe], Resource: !Ref Alerts}]
+      Events:
+        Ledger: {Type: HttpApi, Properties: {ApiId: !Ref Api, Path: /ledger, Method: GET}}
+        Tonight: {Type: HttpApi, Properties: {ApiId: !Ref Api, Path: /tonight, Method: GET}}
+        Pending: {Type: HttpApi, Properties: {ApiId: !Ref Api, Path: /pending, Method: GET}}
+        Manual: {Type: HttpApi, Properties: {ApiId: !Ref Api, Path: /manual, Method: POST}}
+        Review: {Type: HttpApi, Properties: {ApiId: !Ref Api, Path: /review, Method: POST}}
+        Subscribe: {Type: HttpApi, Properties: {ApiId: !Ref Api, Path: /subscribe, Method: POST}}
+  WarnFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: warn.handler
+      Policies:
+        - Statement: [{Effect: Allow, Action: polly:SynthesizeSpeech, Resource: "*"}]
+      Events:
+        Post: {Type: HttpApi, Properties: {ApiId: !Ref Api, Path: /warn, Method: POST}}
+  ForecastFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: h_forecast.handler
+      Timeout: 120
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref LedgerTable
+          TOPIC: !Ref Alerts
+          PLAIN_COLD_C: "10"
+          PLAIN_WAVE_C: "4"
+          HILL_COLD_C: "5"
+          HILL_WAVE_C: "0"
+      Policies:
+        - DynamoDBCrudPolicy: {TableName: !Ref LedgerTable}
+        - Statement: [{Effect: Allow, Action: sns:Publish, Resource: !Ref Alerts}]
+      Events:
+        Afternoon: {Type: Schedule, Properties: {Schedule: "cron(30 10 * * ? *)"}}
+        # 00:10, 06:10 and 12:10 in India, so the site always has the coming night. These send no email.
+        Refresh: {Type: Schedule, Properties: {Schedule: "cron(40 18,0,6 * * ? *)", Input: '{"quiet": true}'}}
+  CollectFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: h_collect.handler
+      Timeout: 90
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref LedgerTable
+      Policies:
+        - DynamoDBCrudPolicy: {TableName: !Ref LedgerTable}
+      Events:
+        News: {Type: Schedule, Properties: {Schedule: "rate(6 hours)"}}
+Outputs:
+  ApiUrl:
+    Value: !Sub "https://${Api}.execute-api.${AWS::Region}.amazonaws.com"
+  TableName:
+    Value: !Ref LedgerTable

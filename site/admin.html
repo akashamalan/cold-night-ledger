@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review queue · Cold Night Ledger</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="admin">
+<header class="wrap top"><a href="./" class="brand"><img src="mark.svg" width="28" height="28" alt="">Cold Night Ledger</a>
+<a href="./">Back to the ledger</a></header>
+<main class="wrap">
+<h1>Review queue</h1>
+<p>Read the original article. Only approve incidents you can verify. Leave unknown counts blank.</p>
+<form id="access">
+<label>Admin key<input id="key" type="password" autocomplete="off" required minlength="12"></label>
+<button class="primary">Load queue</button>
+</form>
+<p role="status" id="feedback"></p>
+<div hidden id="workspace">
+<details><summary>Add a report by hand</summary><form id="manual"></form></details>
+<h2 id="pendingCount"></h2>
+<div id="queue"></div>
+</div>
+</main>
+<template id="fields">
+<label>Source name<input name="source" required maxlength="100"></label>
+<label>Article URL<input name="url" type="url" pattern="https://.+" required maxlength="2048"></label>
+<label>Published date<input type="date" name="published" required></label>
+<label>District<select name="district" required></select></label>
+<label>State or union territory<input name="state" readonly></label>
+<label>Appliance<input name="appliance" required maxlength="120"></label>
+<label>Deaths<input type="number" name="deaths" min="0" max="99999" placeholder="Unknown"></label>
+<label>Hospitalised<input type="number" name="hospitalised" min="0" max="99999" placeholder="Unknown"></label>
+<label class="full">Cause attribution<select name="evidence" required>
+<option value="">Choose after checking the article</option>
+<option value="official_suspected">Suspected by police, officials or a doctor</option>
+<option value="reported_only">Attributed by the article only</option>
+</select></label>
+<label class="full">Article’s wording about the cause (short excerpt)<textarea name="cause_wording" required maxlength="300" rows="3"></textarea></label>
+</template>
+<script src="config.js?2"></script><script src="data.js"></script><script src="common.js"></script><script src="admin.js"></script>
+</body></html>
