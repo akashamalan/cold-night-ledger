@@ -104,12 +104,12 @@ See the [writeup](WRITEUP.md). Tests use fixtures and simulated failures. No ext
 
 ## Team NEXIS 5.0
 
-| Member | Responsible for |
-|---|---|
-| Akash Amalan | Team lead and design |
-| Rohithkumar K | AWS and backend |
-| Jarvis Steven | Testing and data checks |
-| Nevethaa R S | Documentation and presentation |
+| Member | AWS part | Responsible for |
+|---|---|---|
+| Akash Amalan | AWS SAM | Team lead, setup and design |
+| Rohithkumar K | AWS Lambda and API Gateway | Backend functions and web requests |
+| Jarvis Steven | Amazon DynamoDB and EventBridge | Database, daily schedule and testing |
+| Nevethaa R S | Amazon SNS and Polly | Email alerts, Hindi voice and documentation |
 
 ## Credits
 

@@ -227,6 +227,7 @@ footer .wrap{padding-block:32px 48px;display:grid;gap:10px}
 .team dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 32px;margin:0}
 .team dt{font-size:17px;font-weight:700;color:var(--ink)}
 .team dd{margin:4px 0 0;font-size:15px}
+.team .aws{color:var(--paint);font-weight:700}
 @media(max-width:768px){.team dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 footer a{color:var(--ink);text-decoration-color:#d99a88;justify-self:start}
 
