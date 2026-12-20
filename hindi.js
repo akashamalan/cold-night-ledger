@@ -1,0 +1,77 @@
+// Hindi for names and report text. A report approved later shows its original text until it is added here.
+const HI = {
+  "Bihar":"बिहार", "Delhi":"दिल्ली", "Himachal Pradesh":"हिमाचल प्रदेश", "Jammu & Kashmir":"जम्मू और कश्मीर",
+  "Madhya Pradesh":"मध्य प्रदेश", "Punjab":"पंजाब", "Uttar Pradesh":"उत्तर प्रदेश", "Uttarakhand":"उत्तराखंड",
+
+  "Saran":"सारण", "Saran (Chhapra)":"सारण (छपरा)", "Gaya":"गया", "Moradabad":"मुरादाबाद", "Tehri Garhwal":"टिहरी गढ़वाल",
+  "Tehri Garhwal (New Tehri)":"टिहरी गढ़वाल (नई टिहरी)", "Tarn Taran":"तरनतारन", "Uttarkashi":"उत्तरकाशी",
+  "Kanpur Nagar":"कानपुर नगर", "Chhatarpur":"छतरपुर", "Pilibhit":"पीलीभीत", "Una":"ऊना", "Srinagar":"श्रीनगर",
+  "North Delhi":"उत्तरी दिल्ली", "North Delhi (Khera Kalan)":"उत्तरी दिल्ली (खेड़ा कलां)", "West Delhi":"पश्चिमी दिल्ली",
+  "West Delhi (Inderpuri)":"पश्चिमी दिल्ली (इंद्रपुरी)", "Patiala":"पटियाला", "Bahraich":"बहराइच",
+
+  "Ambika Colony, Bhagwan Bazar":"अंबिका कॉलोनी, भगवान बाज़ार", "Wazirganj":"वज़ीरगंज", "Chhajlait":"छजलैट",
+  "Koti Colony":"कोटी कॉलोनी", "Alipur village, Harike":"अलीपुर गाँव, हरिके", "Jhala village, Harsil":"झाला गाँव, हर्षिल",
+  "Panki Industrial Area":"पनकी औद्योगिक क्षेत्र", "Peptac Town, Orchha Road":"पेप्टेक टाउन, ओरछा रोड",
+  "Gurukul Puram Colony":"गुरुकुल पुरम कॉलोनी", "Jalgran village":"जलग्रां गाँव", "Pandrethan":"पांद्रेठन",
+  "Dwari-Thapla village, Bhilangna":"द्वारी-थापला गाँव, भिलंगना", "Khera Kalan village":"खेड़ा कलां गाँव", "Inderpuri":"इंद्रपुरी",
+  "Markan Colony":"मरकन कॉलोनी", "Basantinagar, Juhi Parampurwa":"बसंती नगर, जूही परमपुरवा", "Kazipura":"काज़ीपुरा",
+
+  "charcoal brazier":"लकड़ी के कोयले की अंगीठी", "coal/charcoal brazier":"कोयले की अंगीठी", "coal brazier (angithi)":"कोयले की अंगीठी",
+  "coal fire in container":"बर्तन में कोयले की आग", "angithi in hotel room":"होटल के कमरे में अंगीठी", "charcoal brazier (sigri)":"कोयले की सिगड़ी",
+  "gas geyser":"गैस गीज़र", "charcoal stove + electric heater":"कोयले का चूल्हा और बिजली का हीटर",
+  "electric blower (gas heater also mentioned)":"बिजली का ब्लोअर (गैस हीटर का भी ज़िक्र)", "angithi":"अंगीठी", "coal brazier":"कोयले की अंगीठी",
+  "charcoal brazier (angeethi)":"कोयले की अंगीठी", "coal angithi":"कोयले की अंगीठी",
+
+  "Patna Press":"पटना प्रेस", "Lokmat Times":"लोकमत टाइम्स", "Patrika":"पत्रिका", "Deccan Herald":"डेक्कन हेराल्ड",
+  "Rozana Spokesman":"रोज़ाना स्पोक्समैन", "Amar Ujala":"अमर उजाला", "Free Press Journal":"फ़्री प्रेस जर्नल", "The Tribune":"द ट्रिब्यून",
+  "Kashmir Observer":"कश्मीर ऑब्ज़र्वर", "Aaj Tak":"आज तक", "The Statesman":"द स्टेट्समैन",
+
+  "Police: preliminary inquiry suggests carbon monoxide poisoning; postmortem pending":"पुलिस: शुरुआती जाँच में कार्बन मोनोऑक्साइड से ज़हर का संकेत; पोस्टमार्टम बाकी",
+  "Police: suffocation from brazier smoke is prima facie cause; postmortem pending":"पुलिस: पहली नज़र में अंगीठी के धुएँ से दम घुटना कारण; पोस्टमार्टम बाकी",
+  "Police: preliminary probe points to smoke inhalation; children buried without postmortem":"पुलिस: शुरुआती जाँच में धुएँ से दम घुटने का संकेत; बच्चों को बिना पोस्टमार्टम दफ़नाया गया",
+  "Police: girl appeared to have asphyxiated from brazier smoke; postmortem awaited":"पुलिस: लगता है कि अंगीठी के धुएँ से लड़की का दम घुटा; पोस्टमार्टम का इंतज़ार",
+  "Article attributes deaths to overnight coal burning; no post-mortem or official CO finding cited":"लेख में मौतों का कारण रात भर कोयला जलना बताया गया; पोस्टमार्टम या CO की आधिकारिक पुष्टि का ज़िक्र नहीं",
+  "Police: suffocation from smoke gas from the stove":"पुलिस: अंगीठी की धुएँ वाली गैस से दम घुटा",
+  "Article states carbon monoxide; does not say who confirmed it":"लेख में कार्बन मोनोऑक्साइड बताया गया; किसने पुष्टि की, यह नहीं लिखा",
+  "Doctor on duty: fire used up oxygen and raised CO. Couple survived, critical":"ड्यूटी डॉक्टर: आग से ऑक्सीजन घटी और CO बढ़ी। दंपति बच गए, हालत गंभीर",
+  "Police: lack of oxygen in enclosed bathroom; exact cause after postmortem":"पुलिस: बंद बाथरूम में ऑक्सीजन की कमी; सही कारण पोस्टमार्टम के बाद",
+  "Police: initial investigation points to CO asphyxiation; postmortem sent":"पुलिस: शुरुआती जाँच में CO से दम घुटने का संकेत; शव पोस्टमार्टम के लिए भेजे गए",
+  "Officials suspect suffocation from depleted oxygen; appliance disputed in the article":"अधिकारियों को ऑक्सीजन घटने से दम घुटने का संदेह; लेख में उपकरण को लेकर मतभेद",
+  "Officials say carbon monoxide from brazier smoke; not a formal postmortem finding":"अधिकारी: अंगीठी के धुएँ से कार्बन मोनोऑक्साइड; यह पोस्टमार्टम का औपचारिक निष्कर्ष नहीं",
+  "Police: prima facie suffocation from brazier fumes":"पुलिस: पहली नज़र में अंगीठी के धुएँ से दम घुटा",
+  "Police: two found dead, angithi with burnt residue in closed room":"पुलिस: दो लोग मृत मिले, बंद कमरे में जली हुई अंगीठी मिली",
+  "Police: prima facie suffocation; postmortem and probe under way":"पुलिस: पहली नज़र में दम घुटा; पोस्टमार्टम और जाँच जारी",
+  "Suspected suffocation; police said postmortem would confirm":"दम घुटने का संदेह; पुलिस ने कहा कि पोस्टमार्टम से पुष्टि होगी",
+  "Read from headline and summary only: child died, four serious":"केवल शीर्षक और सारांश से: बच्चे की मौत, चार गंभीर"
+};
+
+// Map lettering: kind, English, Hindi, latitude, longitude.
+const MAP_NAMES = [
+  ["country","India","भारत",22.6,78.6], ["country","Pakistan","पाकिस्तान",29.6,67.6], ["country","Nepal","नेपाल",28.6,83.4],
+  ["country","China","चीन",33.6,88.5], ["country","Bangladesh","बांग्लादेश",24.1,90.2], ["country","Bhutan","भूटान",27.45,90.4],
+  ["country","Myanmar","म्यांमार",21.5,96], ["country","Sri Lanka","श्रीलंका",7.6,80.7], ["country","Afghanistan","अफ़ग़ानिस्तान",34,66],
+  ["state","Rajasthan","राजस्थान",26.6,73.6], ["state","Gujarat","गुजरात",22.9,71.6], ["state","Maharashtra","महाराष्ट्र",19.3,76],
+  ["state","Madhya Pradesh","मध्य प्रदेश",23.4,77.4], ["state","Uttar Pradesh","उत्तर प्रदेश",27.2,79.2], ["state","Bihar","बिहार",25.6,86.3],
+  ["state","Jharkhand","झारखंड",23.5,85.5], ["state","West Bengal","पश्चिम बंगाल",23.3,87.7], ["state","Odisha","ओडिशा",20.5,84.4],
+  ["state","Chhattisgarh","छत्तीसगढ़",21.5,82], ["state","Haryana","हरियाणा",29.3,76], ["state","Punjab","पंजाब",30.9,75.4],
+  ["state","Himachal Pradesh","हिमाचल प्रदेश",32.2,77.3], ["state","Uttarakhand","उत्तराखंड",30,79.5], ["state","Jammu & Kashmir","जम्मू और कश्मीर",33.4,75.1],
+  ["state","Ladakh","लद्दाख",34.3,77.6], ["state","Telangana","तेलंगाना",17.8,79], ["state","Andhra Pradesh","आंध्र प्रदेश",15.6,79.2],
+  ["state","Karnataka","कर्नाटक",14.6,75.9], ["state","Tamil Nadu","तमिलनाडु",11,78.4], ["state","Kerala","केरल",10.2,76.6],
+  ["state","Assam","असम",26.4,92.8], ["state","Sikkim","सिक्किम",27.6,88.45], ["state","Arunachal Pradesh","अरुणाचल प्रदेश",28.1,94.4],
+  ["state","Meghalaya","मेघालय",25.5,91.2], ["state","Nagaland","नागालैंड",26.1,94.5], ["state","Manipur","मणिपुर",24.8,93.9],
+  ["state","Mizoram","मिज़ोरम",23.2,92.9], ["state","Tripura","त्रिपुरा",23.7,91.6],
+  ["city","Lucknow","लखनऊ",26.85,80.95], ["city","Jaipur","जयपुर",26.91,75.79], ["city","Agra","आगरा",27.18,78.02], ["city","Patna","पटना",25.6,85.14],
+  ["city","Varanasi","वाराणसी",25.32,82.97], ["city","Prayagraj","प्रयागराज",25.44,81.84], ["city","Gwalior","ग्वालियर",26.22,78.18],
+  ["city","Chandigarh","चंडीगढ़",30.73,76.78], ["city","Amritsar","अमृतसर",31.63,74.87], ["city","Ludhiana","लुधियाना",30.9,75.85],
+  ["city","Shimla","शिमला",31.1,77.17], ["city","Dehradun","देहरादून",30.32,78.03], ["city","Jammu","जम्मू",32.73,74.86], ["city","Leh","लेह",34.15,77.58],
+  ["city","Bareilly","बरेली",28.37,79.43], ["city","Meerut","मेरठ",28.98,77.71], ["city","Gorakhpur","गोरखपुर",26.76,83.37], ["city","Jhansi","झाँसी",25.45,78.57],
+  ["city","Jodhpur","जोधपुर",26.24,73.02], ["city","Udaipur","उदयपुर",24.58,73.71], ["city","Kota","कोटा",25.18,75.84], ["city","Bikaner","बीकानेर",28.02,73.31],
+  ["city","Bhopal","भोपाल",23.26,77.41], ["city","Jabalpur","जबलपुर",23.18,79.99], ["city","Indore","इंदौर",22.72,75.86], ["city","Ahmedabad","अहमदाबाद",23.02,72.57],
+  ["city","Ranchi","राँची",23.34,85.31], ["city","Kolkata","कोलकाता",22.57,88.36], ["city","Siliguri","सिलीगुड़ी",26.73,88.4], ["city","Guwahati","गुवाहाटी",26.14,91.74],
+  ["city","Mumbai","मुंबई",19.08,72.88], ["city","Nagpur","नागपुर",21.15,79.09], ["city","Raipur","रायपुर",21.25,81.63], ["city","Bhubaneswar","भुवनेश्वर",20.3,85.82],
+  ["city","Hyderabad","हैदराबाद",17.39,78.49], ["city","Bengaluru","बेंगलुरु",12.97,77.59], ["city","Chennai","चेन्नई",13.08,80.27],
+  ["city","Lahore","लाहौर",31.55,74.34], ["city","Islamabad","इस्लामाबाद",33.69,73.05], ["city","Multan","मुल्तान",30.16,71.52],
+  ["city","Kathmandu","काठमांडू",27.71,85.32], ["city","Dhaka","ढाका",23.81,90.41], ["city","Thimphu","थिंपू",27.47,89.64], ["city","Lhasa","ल्हासा",29.65,91.14],
+  ["city","Hisar","हिसार",29.15,75.72], ["city","Saharanpur","सहारनपुर",29.97,77.55], ["city","Haldwani","हल्द्वानी",29.22,79.51], ["city","Ayodhya","अयोध्या",26.8,82.2],
+  ["city","Muzaffarpur","मुज़फ़्फ़रपुर",26.12,85.36], ["city","Satna","सतना",24.6,80.83], ["city","Dhanbad","धनबाद",23.8,86.43]
+];

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cold Night Ledger · Winter safety in India</title>
+<meta name="description" content="Explore news reports about indoor heating incidents in India and check district forecasts for tonight.">
+<meta name="theme-color" content="#0d5f6b">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="overview">
+<svg width="0" height="0" class="sr" aria-hidden="true"><filter id="brushFine"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="brush" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="3" seed="5"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<a class="skip" href="#ledger" data-hi="घटना सूची पर जाएँ">Skip to ledger</a>
+
+<div class="hero">
+<header class="wrap top">
+<a href="#overview" class="brand"><img src="mark.svg" width="28" height="28" alt=""><span data-hi="कोल्ड नाइट लेजर">Cold Night Ledger</span></a>
+<nav aria-label="Main" data-hi-label="मुख्य मेन्यू">
+<a href="#tonight" data-hi="आज रात">Tonight</a>
+<a href="#ledger" data-hi="घटना सूची">Ledger</a>
+<a href="#safety" data-hi="सुरक्षा">Safety</a>
+<a href="#about" data-hi="परिचय">About</a>
+</nav>
+<div class="actions"><button id="language">हिन्दी</button>
+<a class="quiet" href="#alerts" data-hi="अलर्ट पाएँ">Get alerts</a></div>
+</header>
+<section class="warning">
+<div class="wrap sign">
+<h1><span class="big" lang="hi"><span>कमरे में कोयला</span> <span>कभी न जलाएँ</span></span>
+<span class="en" data-hi="खिड़की खुली हो, तब भी नहीं">Never burn coal indoors, even with a window open</span></h1>
+<svg class="brazier" viewBox="0 0 440 470" aria-hidden="true">
+<g filter="url(#brush)">
+<g fill="none" stroke="#0a2a2f" stroke-linecap="round"><path stroke-width="15" d="M112 372 84 462M328 372l28 90M220 388v70"/><path stroke-width="11" d="M62 236c-38 12-38 74 6 80M378 236c38 12 38 74-6 80"/></g>
+<path fill="#c4301c" d="M98 190c-16-46 18-66 12-112 34 18 40 44 38 66 16-30 8-64 34-100 8 36 36 48 42 86 12-20 14-36 10-56 34 24 40 54 36 80 16-12 22-26 22-44 34 30 34 58 24 82Z"/>
+<path fill="#ff8a1f" d="M128 194c-8-28 10-42 8-64 18 14 22 30 20 46 14-24 16-44 34-66 4 28 26 36 28 66 12-12 14-22 14-36 22 20 26 36 22 54 10-6 16-14 18-26 16 14 16 22 10 34Z"/>
+<path fill="#ffd02e" d="M166 198c-2-18 14-28 20-48 12 16 18 26 16 42 10-6 12-14 14-22 14 12 16 20 12 32Z"/>
+<path fill="#0a2a2f" d="M72 208c14-28 40-30 54-18 12-18 44-18 54 0 14-18 50-16 60 2 16-18 48-16 58 2 18-14 52-10 68 18l-4 22H76Z"/>
+<path fill="#ff8a1f" d="m108 206 22-8 12 12-20 8ZM188 204l26-8 8 14-22 8ZM268 206l22-10 14 12-22 10ZM328 212l14-6 8 10-12 6Z"/>
+<path fill="#0a2a2f" d="M50 220h340v30H50Z"/><path fill="#123c43" d="M66 250h308l-36 134H102Z"/>
+<path fill="#fbfaf0" d="M62 228h316v6H62ZM84 262h9l29 110h-9Z"/>
+<path fill="#0a2a2f" d="M166 300h108c8 0 12 6 10 14l-10 48H166l-10-48c-2-8 2-14 10-14Z"/>
+<path fill="#ff8a1f" d="M172 310h96l-9 44h-78Z"/><path fill="#ffd02e" d="M188 354c0-18 12-18 14-32 10 8 12 14 12 20 6-6 8-10 8-16 14 8 16 18 14 28Z"/>
+</g>
+<g filter="url(#brush)" fill="none" stroke-linecap="round"><path stroke="#fbfaf0" stroke-width="42" d="M54 72 388 430M392 66 48 424"/><path stroke="#d42b1a" stroke-width="28" d="M54 72 388 430M392 66 48 424"/></g>
+</svg>
+</div>
+</section>
+<div class="dado"><div class="wrap listen">
+<div><button id="play" class="primary"><i data-icon="play"></i><span data-hi="हिंदी में चेतावनी सुनें">Play Hindi warning</span></button>
+<span id="wStatus" role="status"></span></div>
+<p id="spoken" lang="hi"></p>
+</div></div>
+</div>
+
+<main class="wrap">
+<section id="tonight" class="split">
+<div class="side">
+<p id="today"></p>
+<h2 id="cold" role="status"></h2>
+<p data-hi="कल का न्यूनतम तापमान आज रात का अनुमान है। नक्शे पर देखने के लिए ज़िला चुनें।">Expected lows in the districts where these incidents were reported. Choose a district to find it on the map.</p>
+<form id="subscribe">
+<h3 id="alerts" data-hi="आपके राज्य में ठंड बढ़ने पर ईमेल पाएँ">Get an email when your state goes cold</h3>
+<label><span data-hi="राज्य या केंद्र शासित प्रदेश">State or union territory</span><select name="state" required></select></label>
+<label><span data-hi="ईमेल">Email address</span><input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
+<button class="primary" data-hi="पुष्टि ईमेल भेजें">Send confirmation email</button>
+<p id="sent" role="status"></p>
+<p class="muted" data-hi="अमेज़न एसएनएस आपके ईमेल का उपयोग करता है। ईमेल के लिंक से सदस्यता रद्द करें।">Amazon SNS handles your address. Confirm by email and use the unsubscribe link to opt out.</p>
+</form>
+</div>
+<div id="lows"></div>
+</section>
+
+<section id="ledger">
+<h2 id="totals" aria-live="polite"></h2>
+<div class="filters"><select id="fSeason" aria-label="Winter" data-hi-label="सर्दी"></select><select id="fState" aria-label="State" data-hi-label="राज्य"></select><select id="fApp" aria-label="Appliance" data-hi-label="उपकरण"></select><select id="fEv" aria-label="Evidence" data-hi-label="साक्ष्य"></select><button id="reset" data-hi="रीसेट">Reset</button></div>
+<h3 id="monthFinding" class="finding"></h3>
+<div id="months"></div>
+
+<div id="bars">
+<h3 id="finding" class="finding"></h3>
+<div class="charts">
+<div role="group" aria-labelledby="byCause"><h4 id="byCause" data-hi="क्या जल रहा था">What was burning or running</h4><div id="causeBars"></div>
+<p class="muted" data-hi="जिस रिपोर्ट में कोयला और बिजली का हीटर दोनों हैं, उसे हीटर में गिना गया है।">One report names both a charcoal stove and an electric heater. It is counted under heater.</p></div>
+<div role="group" aria-labelledby="byState"><h4 id="byState" data-hi="कहाँ">Where it happened</h4><div id="stateBars"></div></div>
+</div>
+<p class="barKey"><span class="key"><i></i><span data-hi="मृत्यु">Dead</span></span> <span class="key"><i class="alive"></i><span data-hi="अस्पताल में भर्ती">Hospitalised</span></span> <span data-hi="फ़िल्टर करने के लिए पट्टी चुनें">Select a bar to filter the page</span></p>
+</div>
+
+<div class="mapRow">
+<div id="mapPanel">
+<div id="map" role="region" aria-label="Incident map" data-hi-label="घटनाओं का नक्शा"></div>
+<button id="expand" aria-label="Expand map" data-hi-label="नक्शा बड़ा करें" title="Expand map"><i data-icon="expand"></i></button>
+</div>
+<div class="mapNote">
+<h3 data-hi="ये केवल दर्ज घटनाएँ हैं।">These reports are a minimum</h3>
+<p><span data-hi="अलग-अलग सर्दियों की तुलना न करें।">Coverage varies by winter.</span> <mark data-hi="ये राष्ट्रीय आँकड़े नहीं हैं।">This sample cannot give a national count or show a trend.</mark></p>
+<p><mark data-hi="किसी भी रिपोर्ट में पोस्टमार्टम से कार्बन मोनोऑक्साइड की पुष्टि नहीं हुई है।">No listed report cites a postmortem</mark> <span data-hi="">confirming carbon monoxide.</span></p>
+<div class="coldKey">
+<label><input id="coldSwitch" type="checkbox" checked><span data-hi="बर्फ़ दिखाती है कि आज रात कहाँ ठंड है">Ice shows where it is cold tonight</span></label>
+<div class="iceKey" aria-hidden="true"></div>
+<div class="iceEnds"><span data-hi="10°C, ठंड">10°C, cold</span><span data-hi="0°C या कम, जमाव">0°C or below, freezing</span></div>
+<p id="coldNote"></p>
+</div>
+<ul class="legend">
+<li><b class="dot"></b><span data-hi="अधिकारी या डॉक्टर का संदेह">Cause suspected by police, an official or a doctor</span></li>
+<li><b class="dot hollow"></b><span data-hi="केवल समाचार में">Cause stated by the article only</span></li>
+<li><b class="num">4</b><span data-hi="अंक = मृतकों की संख्या">The number is how many people died there</span></li>
+<li data-hi="ज़ूम के लिए स्क्रॉल करें, खिसकाने के लिए खींचें, रिपोर्ट के लिए पिन चुनें।">Scroll to zoom, drag to move, select a pin for its reports.</li>
+</ul>
+</div>
+</div>
+
+<table>
+<caption class="sr" data-hi="जाँची गई घटनाएँ, नई पहले">Reviewed incidents, newest first</caption>
+<thead><tr><th data-hi="तारीख">Date</th><th data-hi="ज़िला">District</th><th data-hi="उपकरण">What was burning or running</th><th data-hi="मृत्यु" class="num">Deaths</th><th data-hi="अस्पताल में भर्ती" class="num">Hospitalised</th><th data-hi="साक्ष्य">Cause</th><th data-hi="स्रोत">Source</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<p class="muted hint" data-hi="विवरण के लिए पंक्ति चुनें। ~ अनुमानित तारीख · * प्रकाशन तारीख · — जानकारी उपलब्ध नहीं">Select a row for the cause wording. ~ means an approximate date, * the publication date, — not known.</p>
+</section>
+
+<section id="safety" class="split">
+<div class="side">
+<h2 data-hi="हीटिंग और सुरक्षा">Before you heat a room</h2>
+<p data-hi="यह सामान्य सलाह है। हिंदी पाठ की भाषा समीक्षा बाकी है।">General guidance. The Hindi wording is awaiting a native speaker’s review.</p>
+<p><a href="https://www.cdc.gov/carbon-monoxide/about/index.html" target="_blank" rel="noopener" data-hi="कार्बन मोनोऑक्साइड पर सीडीसी की सलाह">CDC carbon monoxide advice</a><br><a href="https://112.gov.in/" target="_blank" rel="noopener" data-hi="भारत की 112 आपातकालीन सेवा">India’s 112 emergency service</a></p>
+</div>
+<div><div id="advice"></div>
+<a class="primary call" href="tel:112" data-hi="112 पर फ़ोन करें">Call 112</a></div>
+</section>
+
+<section id="about" class="split">
+<div class="side"><h2 data-hi="इस रिकॉर्ड के बारे में">How this ledger is kept</h2></div>
+<div class="prose">
+<p data-hi="हर घटना के लिए एक व्यक्ति समाचार रिपोर्ट की जाँच करता है। स्थान ज़िले के अनुमानित केंद्र हैं। अधिकारी या डॉक्टर का संदेह और सिर्फ़ लेख के दावे अलग दिखाए गए हैं।">A person checks each news report before publication. Pins use approximate district centres. We distinguish a police, official or medical opinion from an article’s own attribution. Neither proves the cause.</p>
+<p data-hi="कल का न्यूनतम तापमान (भारतीय समय) आज रात का अनुमान है। मैदानी इलाकों में 10°C और 4°C, श्रीनगर, टिहरी गढ़वाल और उत्तरकाशी में 5°C और 0°C पर ठंडी और बहुत ठंडी श्रेणियाँ हैं।">We use tomorrow’s minimum in IST as an estimate for tonight. Cold and very cold start at 10°C and 4°C in the plains, or 5°C and 0°C in Srinagar, Tehri Garhwal and Uttarkashi.</p>
+<p data-hi="ये सामान्य सावधानियाँ हैं। इनसे खतरे का अनुमान नहीं लगाया जा सकता। आधिकारिक चेतावनी के लिए आईएमडी देखें।">These project settings give general reminders. They cannot predict exposure or replace an official cold-wave warning.</p>
+<p><a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener" data-hi="भारत मौसम विज्ञान विभाग">India Meteorological Department</a></p>
+</div>
+</section>
+
+</main>
+<footer class="dado"><div class="wrap">
+<p id="status" role="status"></p>
+<p><a href="https://open-meteo.com/" target="_blank" rel="noopener" data-hi="मौसम का डेटा: Open-Meteo.com">Weather data by Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). <span data-hi="ऑफ़लाइन आवाज़:">Offline audio generated with</span> <a href="https://huggingface.co/rhasspy/piper-voices/tree/main/hi/hi_IN/priyamvada/medium" data-hi="पाइपर प्रियंवदा">Piper Priyamvada</a> <span data-hi="(प्रवलएक्स), एआई4भारत के डेटा से">by PravalX, using AI4Bharat data</span> (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>).</p>
+<a href="admin.html" data-hi="समीक्षा सूची">Review queue</a>
+</div></footer>
+<script src="vendor/leaflet.js"></script>
+<script src="config.js?2"></script><script src="data.js"></script><script src="hindi.js"></script><script src="common.js"></script><script src="app.js"></script>
+</body></html>
